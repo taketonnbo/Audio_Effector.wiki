@@ -1,1 +1,34 @@
-Welcome to the Audio_Effector wiki!
+# Audio Effector Wiki
+
+**Audio Effector** プロジェクトの開発ルール・ガイドライン・運用ナレッジをまとめるインデックス（ホーム）ページです。  
+各種ルールは、このページからカテゴリごとに枝分かれする形で管理します。
+
+---
+
+## 目次
+
+### 1. プロジェクト管理・Issue / PR 運用
+- [[Issue作成ルール]] — Issue の記載フォーマット、タイトル規則、ラベル体系・フィルタリング方法
+- *Pull Request 作成ルール（準備中）*
+
+### 2. Git・開発ワークフロー
+- *ブランチ運用ルール（準備中）*
+- *コミット・Git操作ルール（準備中）*
+
+### 3. 開発・品質管理
+- *ビルド・テストルール（準備中）*
+- *パフォーマンス最適化ガイドライン（準備中）*
+
+### 4. 設計・ドキュメント
+- *機能仕様書 / UI仕様書 / 詳細設計書の作成ルール（準備中）*
+
+---
+
+## クイックリンク（GitHub）
+- [Issues 一覧（Open）](https://github.com/taketonnbo/Audio_Effector/issues?q=is%3Aissue+is%3Aopen)
+  - [バックエンド (`area:backend`)](https://github.com/taketonnbo/Audio_Effector/issues?q=is%3Aopen+label%3Aarea%3Abackend)
+  - [フロントエンド (`area:frontend`)](https://github.com/taketonnbo/Audio_Effector/issues?q=is%3Aopen+label%3Aarea%3Afrontend)
+  - [UIデザイン (`area:ui-design`)](https://github.com/taketonnbo/Audio_Effector/issues?q=is%3Aopen+label%3Aarea%3Aui-design)
+  - [仕様・設計 (`area:spec`)](https://github.com/taketonnbo/Audio_Effector/issues?q=is%3Aopen+label%3Aarea%3Aspec)
+  - [OOUI プロジェクト (`ooui`)](https://github.com/taketonnbo/Audio_Effector/issues?q=is%3Aopen+label%3Aooui)
+- [Pull Requests 一覧](https://github.com/taketonnbo/Audio_Effector/pulls)
