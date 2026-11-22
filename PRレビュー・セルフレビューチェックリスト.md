@@ -156,7 +156,7 @@ git log develop..HEAD --stat
 - [ ] **設計書・仕様書との整合性が取れている**
   - `python tools/check_spec_sync.py --base develop` を実行し、変更コードに紐づく主要仕様書（Primary）の更新漏れがないこと
   - 仕様・UI・永続化・アーキテクチャ境界に変更がある場合は、`設計/` 配下の正本仕様書が [[仕様書同期・メンテナンスルール]] に従って更新されていること
-  - 新規画面・機能を追加した場合は `設計/spec_map.json` にも登録し、`python tools/check_spec_sync.py --validate` が通ること
+  - 完全に新しい画面・独立機能カテゴリを新設した場合（通常の改修や補助クラス追加は不要）は、`設計/spec_map.json` へワイルドカード単位で登録し、`python tools/check_spec_sync.py --validate` が通ること
   - PR 本文に「仕様書同期結果（更新ファイル一覧、または更新不要の理由）」およびスコープ外事項（後続 Issue 化項目）が明記されていること
 
 ---
