@@ -87,22 +87,6 @@ CLDD は、文献学において **「原典（Canon）」と「異本（Variant
 
 ---
 
-## 5. 導入ロードマップ・関連 Issue
-
-CLDD 基盤の導入は以下の Epic およびサブ Issue で段階的に整備します。
-
-- **親 Epic**: [#879 [Epic] Collation-Driven Development（CLDD / 校合駆動開発）基盤の導入と原典・異本運用ワークフローの構築](https://github.com/taketonnbo/Audio_Effector/issues/879)
-
-| 順序 | Issue | 内容 |
-| :---: | :--- | :--- |
-| 1 | [#880](https://github.com/taketonnbo/Audio_Effector/issues/880) | CLDD 運用ルール（`.agents/rules/cldd_rules.md`）と原典・ドラフトディレクトリ／テンプレート策定 |
-| 2 | [#881](https://github.com/taketonnbo/Audio_Effector/issues/881) | 原典無断改変検知チェッカー（`tools/check_canon_guard.py`）実装と `verify_loop.ps1` ゲート統合 |
-| 3 | [#882](https://github.com/taketonnbo/Audio_Effector/issues/882) | 異本・実装から原典ドラフトを抽出する逆輸入スキル（`distill-canon`）実装 |
-| 4 | [#883](https://github.com/taketonnbo/Audio_Effector/issues/883) | 原典（To-Be）と異本（As-Is）を突合する校合スキル（`collate-specs`）実装 |
-| 5 | [#884](https://github.com/taketonnbo/Audio_Effector/issues/884) | 既存開発ループスキル群への CLDD 統合およびパイロット機能での原典化・校合検証 |
-
----
-
 ## 関連ページ
 
 - [[仕様書同期・メンテナンスルール]] — 異本（`設計/`）とコードの As-Is 同期ルール・`spec_map.json`・`check_spec_sync.py`
