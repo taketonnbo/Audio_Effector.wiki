@@ -7,30 +7,35 @@
 
 ## クイック検証コマンド（レビュー前後に実行）
 
-セルフレビュー・PR レビュー時は、まず以下の自動検証を実行してください（詳細は `.agents/rules/build_rules.md` 参照）。
+セルフレビュー・PR レビュー時は、まず以下の統合検証ハーネスを実行してください（詳細は `.agents/rules/loop_engineering_rules.md` / `.agents/rules/build_rules.md` 参照）。
 
 ```powershell
-# 1. 隔離ビルド（デバッグ実行中のロックを回避するため .agent_build を使用）
-dotnet build AudioEffector.sln -p:OutDir="$(Get-Location)\.agent_build\"
+# 推奨: 統合検証ハーネス（隔離ビルド・全5テストプロジェクト・仕様書同期・XAML検証・DDD検証等を一括実行）
+.\tools\verify_loop.ps1 -Full
+
+# コミット粒度・変更行数の確認（巨大単一コミットになっていないか確認）
+git log develop..HEAD --stat
+```
+
+個別に実行する場合は以下を使用します：
+
+```powershell
+# 1. 隔離ビルド＆全単体テスト（Artifacts Output Layout で出力先を分離）
+dotnet build AudioEffector.sln -p:UseArtifactsOutput=true -p:ArtifactsPath="$(Get-Location)\.agent_build"
+dotnet test AudioEffector.sln -p:UseArtifactsOutput=true -p:ArtifactsPath="$(Get-Location)\.agent_build" --no-build
 Remove-Item -Recurse -Force -Path '.agent_build' -ErrorAction SilentlyContinue
 
-# 2. 単体テスト実行（警告 0・エラー 0・全件合格を確認）
-dotnet test AudioEffector.Tests\AudioEffector.Tests.csproj
-
-# 3. XAML バインディング静的検証・固定インデクサチェック（XAML 変更時は必須）
+# 2. XAML バインディング静的検証・固定インデクサチェック（XAML 変更時は必須）
 python tools/check_equivalence.py --indexer
 
-# 4. 仕様書同期チェック（変更コードに対応する設計仕様書の更新漏れ確認）
-python tools/check_spec_sync.py --base develop
-
-# 5. コミット粒度・変更行数の確認（巨大単一コミットになっていないか確認）
-git log develop..HEAD --stat
+# 3. 仕様書同期チェック（変更コードに対応する異本仕様書の更新漏れ確認）
+python tools/check_spec_sync.py --base develop --strict
 ```
 
 ---
 
 ## 1. Git・ブランチ・PR 運用ルール
-> 参照: `.agents/rules/branch_operation_rules.md` / `git_operation_rules.md` / `git_workflow.md` / `issue_pr_rules.md`
+> 参照: `.agents/rules/branch_operation_rules.md` / `git_operation_rules.md` / `issue_pr_rules.md`
 
 - [ ] **Base ブランチが `develop` である**（`main` への直接 PR / マージは禁止）
 - [ ] **作業ブランチが最新の `develop` から派生し、命名規則に従っている**（`<Type>/<Issue番号>-<簡潔な説明>` 例: `feat/103-all-songs-view`）
@@ -72,7 +77,7 @@ git log develop..HEAD --stat
 ---
 
 ## 3. コーディング規約・静的解析・XML ドキュメント
-> 参照: `設計/詳細設計/アーキテクチャ/静的解析およびコーディング規約.md`
+> 参照: `.editorconfig` / `Directory.Build.props`
 
 - [ ] **ビルドエラー 0・警告 0 である**（`CS1591`, `SA1600`, `SA1611`, `SA1615`, `CA1806`, `CA2000` 等）
 - [ ] **すべての `public` な型・メソッド・プロパティ・イベントに日本語 XML コメントがある**
@@ -91,7 +96,7 @@ git log develop..HEAD --stat
 ---
 
 ## 4. パフォーマンス最適化（WPF / UI / メモリ）
-> 参照: `設計/詳細設計/パフォーマンス最適化.md`
+> 参照: `設計/詳細設計/非機能設計/パフォーマンス.md`
 
 - [ ] **UI スレッドの保護（Throttling / Debouncing / バッチ化）**
   - 高頻度イベントや `ObservableCollection.CollectionChanged` の連続発火（1 件ずつ `Add` される一括読み込み等）で、毎回フル再構築する $O(N^2)$ の UI フリーズが発生しないこと
@@ -118,7 +123,7 @@ git log develop..HEAD --stat
 ---
 
 ## 5. UI / XAML・デザインシステム・インタラクション
-> 参照: `設計/デザインシステム/01_デザイントークン仕様書.md` / `.agents/rules/ui_spec_rules.md` / `設計/詳細設計/XAMLバインディング検証基盤.md`
+> 参照: `設計/基本設計/デザインシステム/01_デザイントークン仕様書.md` / `.agents/rules/ui_spec_rules.md` / `tools/check_equivalence.py`
 
 - [ ] **ダークテーマ・ライトテーマ両方で視認性が保たれている**
   - 任意のカラーコード（`#161920`, `#404040`, `White` 等）を XAML に直書きせず、`{DynamicResource ...}` のデザイントークンを使用していること
@@ -140,10 +145,10 @@ git log develop..HEAD --stat
 ---
 
 ## 6. テスト品質・仕様書同期
-> 参照: `.agents/rules/test_rules.md` / `設計/詳細設計/テスト仕様/テスト方針書.md` / [[CLDD（校合駆動開発）]]
+> 参照: `.agents/rules/test_rules.md` / [[CLDD（校合駆動開発）]]
 
 - [ ] **テスト配置・命名・フォーマット規約を遵守している**
-  - `AudioEffector.Tests` 配下にプロダクションと完全対称のディレクトリ・名前空間・ファイル名（`<対象クラス名>Tests.cs`）で配置
+  - プロダクションの 5 プロジェクトと 1 対 1 対称なテストプロジェクト（`AudioEffector.Domain.Tests` / `AudioEffector.Application.Tests` / `AudioEffector.Infrastructure.Tests` / `AudioEffector.McpServer.Tests` / `AudioEffector.Tests`）配下に、対称のディレクトリ・名前空間・ファイル名（`<対象クラス名>Tests.cs`）で配置
   - xUnit 使用、`// Arrange` / `// Act` / `// Assert` コメント明記、テスト対象変数名は `sut`
   - メソッド名は `テスト対象の処理_テスト事前条件_期待される結果`（日本語）、各テストに日本語 `<summary>` XML コメント付与
 - [ ] **重要パスと境界値がテストされている**
@@ -154,7 +159,7 @@ git log develop..HEAD --stat
   - STA スレッドで `System.Windows.Application` を扱うテストは `finally` で `Dispatcher.CurrentDispatcher.InvokeShutdown()` を呼んでいること
   - テストを通す目的だけでプロダクションコードを不適切に改変していないこと
 - [ ] **設計書・仕様書との整合性が取れている**
-  - `python tools/check_spec_sync.py --base develop` を実行し、変更コードに紐づく主要仕様書（Primary）の更新漏れがないこと
+  - `python tools/check_spec_sync.py --base develop --strict` を実行し、変更コードに紐づく主要仕様書（Primary）の更新漏れがないこと
   - 仕様・UI・永続化・アーキテクチャ境界に変更がある場合は、`設計/` 配下の正本仕様書が [[CLDD（校合駆動開発）]] に従って更新されていること
   - 完全に新しい画面・独立機能カテゴリを新設した場合（通常の改修や補助クラス追加は不要）は、`設計/spec_map.json` へワイルドカード単位で登録し、`python tools/check_spec_sync.py --validate` が通ること
   - PR 本文に「仕様書同期結果（更新ファイル一覧、または更新不要の理由）」およびスコープ外事項（後続 Issue 化項目）が明記されていること
