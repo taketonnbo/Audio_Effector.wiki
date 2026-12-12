@@ -161,6 +161,38 @@ python tools/check_spec_sync.py --validate
 
 ---
 
+## 7. リポジトリ内ルール・スキル（実装正本）
+
+AI エージェントおよび開発ループが直接参照・実行するリポジトリ内（`develop`）のルール・スキル・検証ツール一覧です。
+
+### ルール（`.agents/rules/`）
+- [.agents/rules/cldd_rules.md](https://github.com/taketonnbo/Audio_Effector/blob/develop/.agents/rules/cldd_rules.md) — CLDD 運用ルール正本（3 層構造・権限分離・粒度 3 試験・3 桁要件 ID・全 7 異本カテゴリ作成基準）
+- [.agents/rules/loop_engineering_rules.md](https://github.com/taketonnbo/Audio_Effector/blob/develop/.agents/rules/loop_engineering_rules.md) — 自律開発ループ・全 10 ゲート統合検証・Verifier 保護（Gate 10 原典保護含む）
+- [.agents/rules/ui_spec_rules.md](https://github.com/taketonnbo/Audio_Effector/blob/develop/.agents/rules/ui_spec_rules.md) — UI 仕様書・デザインシステム・XAML 自動検証規約
+- [.agents/rules/issue_pr_rules.md](https://github.com/taketonnbo/Audio_Effector/blob/develop/.agents/rules/issue_pr_rules.md) — Issue / PR 作成基準・原典参照規約
+
+### CLDD 専用スキル（`.agents/skills/`）
+- [.agents/skills/distill-canon/SKILL.md](https://github.com/taketonnbo/Audio_Effector/blob/develop/.agents/skills/distill-canon/SKILL.md) — 異本・バイブコーディングからの原典ドラフト抽出（逆輸入・改定 RFC 提案）
+- [.agents/skills/collate-specs/SKILL.md](https://github.com/taketonnbo/Audio_Effector/blob/develop/.agents/skills/collate-specs/SKILL.md) — As-Is 同期 → 原典 vs 異本 4 分類校合・原因層切り分け
+
+### 仕様書作成・同期・開発ループ連携スキル（`.agents/skills/`）
+- [.agents/skills/create-functional-spec/SKILL.md](https://github.com/taketonnbo/Audio_Effector/blob/develop/.agents/skills/create-functional-spec/SKILL.md) — 機能仕様書（異本 As-Is）作成
+- [.agents/skills/create-ui-spec/SKILL.md](https://github.com/taketonnbo/Audio_Effector/blob/develop/.agents/skills/create-ui-spec/SKILL.md) — 画面設計 UI 仕様書（異本 As-Is）作成
+- [.agents/skills/create-detailed-design/SKILL.md](https://github.com/taketonnbo/Audio_Effector/blob/develop/.agents/skills/create-detailed-design/SKILL.md) — 詳細設計書（機能別・アーキテクチャ・非機能設計）作成
+- [.agents/skills/sync-specs/SKILL.md](https://github.com/taketonnbo/Audio_Effector/blob/develop/.agents/skills/sync-specs/SKILL.md) — 異本（As-Is）仕様書同期
+- [.agents/skills/run-dev-loop/SKILL.md](https://github.com/taketonnbo/Audio_Effector/blob/develop/.agents/skills/run-dev-loop/SKILL.md) — 単一 Issue 自律開発ループ（原典確認・Gate 10 保護統合）
+- [.agents/skills/run-epic-loop/SKILL.md](https://github.com/taketonnbo/Audio_Effector/blob/develop/.agents/skills/run-epic-loop/SKILL.md) — Epic 外側自律開発ループ
+- [.agents/skills/review-pr/SKILL.md](https://github.com/taketonnbo/Audio_Effector/blob/develop/.agents/skills/review-pr/SKILL.md) — 独立 PR レビュー（Gate 10 確認・原典簡易校合統合）
+- [.agents/skills/audit-loop-infra/SKILL.md](https://github.com/taketonnbo/Audio_Effector/blob/develop/.agents/skills/audit-loop-infra/SKILL.md) — ループ・CLDD 基盤の定期棚卸し監査
+
+### 確定済み原典・自動検証ツール
+- [設計/原典/index.md](https://github.com/taketonnbo/Audio_Effector/blob/develop/%E8%A8%AD%E8%A8%88/%E5%8E%9F%E5%85%B8/index.md) — 確定済み原典インデックス
+- [tools/check_canon_guard.py](https://github.com/taketonnbo/Audio_Effector/blob/develop/tools/check_canon_guard.py) — 原典無断改変検知・整合検証チェッカー（Gate 10）
+- [tools/check_spec_sync.py](https://github.com/taketonnbo/Audio_Effector/blob/develop/tools/check_spec_sync.py) — 異本同期・Markdown 相対リンク切れ検証
+- [tools/verify_loop.ps1](https://github.com/taketonnbo/Audio_Effector/blob/develop/tools/verify_loop.ps1) — 全 10 ゲート統合検証ハーネス
+
+---
+
 ## 関連ページ
 
 - [[PRレビュー・セルフレビューチェックリスト]] — PR レビュー観点・品質ゲート
