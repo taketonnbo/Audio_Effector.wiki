@@ -46,9 +46,3 @@
 - **詳細 HTML カバレッジレポート / Release 確認用 ZIP**:
   - 同じ **Summary** 画面下部の **Artifacts** セクション（`coverage-report` / `AudioEffector-Release-Publish`、保持期間 14 日）
 
----
-
-## 4. 関連 Issue / PR
-
-- 構築 Epic: [#971](https://github.com/taketonnbo/Audio_Effector/issues/971)（子 Issue: `#972` / `#973` / `#974` / `#975`、統合 PR: [#981](https://github.com/taketonnbo/Audio_Effector/pull/981)）
-- インストーラー・リリース公開基盤（別責務）: [#757](https://github.com/taketonnbo/Audio_Effector/issues/757) / [#759](https://github.com/taketonnbo/Audio_Effector/issues/759)
