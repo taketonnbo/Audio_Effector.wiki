@@ -13,7 +13,7 @@
 | :--- | :---: | :--- |
 | [`AGENTS.md`](https://github.com/taketonnbo/Audio_Effector/blob/develop/AGENTS.md) | 1 | プロジェクト全体地図・最重要ガードレール・全ルール／スキル／設計書への入口 |
 | [`.agents/rules/`](https://github.com/taketonnbo/Audio_Effector/tree/develop/.agents/rules) | 9 | エージェントが常時または該当作業時に遵守すべき **制約・規約（Must / What）** |
-| [`.agents/skills/`](https://github.com/taketonnbo/Audio_Effector/tree/develop/.agents/skills) | 17 | 特定の開発・レビュー・テスト・仕様同期タスクを一貫実行するための **標準手順（How）** |
+| [`.agents/skills/`](https://github.com/taketonnbo/Audio_Effector/tree/develop/.agents/skills) | 16 | 特定の開発・レビュー・テスト・仕様同期タスクを一貫実行するための **標準手順（How）** |
 
 ---
 
@@ -33,7 +33,7 @@
 
 ---
 
-## 3. Skills 一覧（`.agents/skills/` 全 17 件）
+## 3. Skills 一覧（`.agents/skills/` 全 16 件）
 
 ### 3.1 自律開発ループ・Epic 実行（2 件）
 
@@ -53,12 +53,11 @@
 | [`close-completed-issues`](https://github.com/taketonnbo/Audio_Effector/blob/develop/.agents/skills/close-completed-issues/SKILL.md) | 完了済み Issue 監査・クローズ＆Epic 進捗更新スキル | オープン中の GitHub Issue を全件棚卸しし、マージ済み PR・`origin/develop`・実コードと照合して対応済み通常 Issue を安全にクローズ。オープン中 Epic Issue はクローズせず本文の進捗記載を最新化 |
 | [`cleanup-branches`](https://github.com/taketonnbo/Audio_Effector/blob/develop/.agents/skills/cleanup-branches/SKILL.md) | ブランチ整理・マージ済みブランチ削除スキル | `origin/develop`・worktree・GitHub PR 状態と照合してマージ済みの不要なローカル／リモートブランチを安全に削除し、ローカル `develop` を最新化 |
 
-### 3.3 テスト・検証（2 件）
+### 3.3 テスト・検証（1 件）
 
 | スキル名 | タイトル | 用途・概要 |
 | :--- | :--- | :--- |
 | [`run-system-test`](https://github.com/taketonnbo/Audio_Effector/blob/develop/.agents/skills/run-system-test/SKILL.md) | Windows-MCP システムテスト実行スキル | Windows-MCP を用いて実画面システムテストを安全かつ再現可能に一貫実行（`%APPDATA%` 退避・隔離ビルド起動・対象ウィンドウ限定操作・原寸 PNG エビデンス・備考記録・終了時復元／異常時リカバリ・`report.md` 自動生成・ユーザー確認付きバグ Issue 起票連携） |
-| [`check-equivalence`](https://github.com/taketonnbo/Audio_Effector/blob/develop/.agents/skills/check-equivalence/SKILL.md) | 新旧等価性・デグレ検証スキル | リファクタリング前後における XAML バインディング網羅性・ViewModel 公開 API・モデル／エンティティプロパティの新旧等価性およびデグレを自動検証 |
 
 ### 3.4 CLDD 設計・仕様書作成・校合（6 件）
 
